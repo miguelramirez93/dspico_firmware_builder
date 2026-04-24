@@ -5,5 +5,8 @@
 *.nds
 *.uf2
 
+# Firmware source (cloned during build)
+dspico-firmware/
+
 # Build artifacts
 # Add any specific build directories or files here if needed

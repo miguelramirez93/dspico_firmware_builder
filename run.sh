@@ -27,6 +27,14 @@ else
 fi
 echo "[INFO] Found default.nds: $(($ROM_SIZE / 1024)) KB"
 
+# Clone dspico-firmware repository if not present
+if [ ! -d "dspico-firmware" ]; then
+    echo "[INFO] Cloning dspico-firmware repository..."
+    git clone https://github.com/LNH-team/dspico-firmware.git
+fi
+echo "[INFO] Initializing submodules..."
+cd dspico-firmware && git submodule update --init && cd pico-sdk && git submodule update --init && cd ../..
+
 # Clean previous container/images if they exist (for fresh start)
 echo "[INFO] Preparing clean build environment..."
 docker rm dspico-build-container 2>/dev/null || true
@@ -47,7 +55,12 @@ docker run --rm \
 
 # Final status
 if [ -f "DSpico.uf2" ]; then
-    UF2_SIZE=$(stat -c%s DSpico.uf2)
+    # Get UF2 size for info (BSD/macOS compatible)
+    if stat -f%z DSpico.uf2 &>/dev/null; then
+        UF2_SIZE=$(stat -f%z DSpico.uf2)
+    else
+        UF2_SIZE=$(stat -c%s DSpico.uf2 2>/dev/null || echo "0")
+    fi
     echo "[SUCCESS] Firmware build completed!"
     echo "[OUTPUT] DSpico.uf2 generated: $(($UF2_SIZE / 1024)) KB"
 else
