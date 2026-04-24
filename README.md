@@ -8,6 +8,7 @@ This repository contains the necessary files to build the DSpico firmware using 
 - A valid DS ROM file named `default.nds` placed in the project root directory
   - The ROM must contain NTR blowfish keys for proper functionality
   - ROM size should be reasonable for RP2040 flash memory (<1.5MB recommended)
+  - The ROM file can be obtained from the TWiLightMenu release: download https://github.com/DS-Homebrew/TWiLightMenu/releases/latest/download/TWiLightMenu-Flashcard.7z, extract BOOT.NDS and rename it to default.nds
 - The build script is designed to work on both Linux and macOS environments.
 
 ## Files in this Repository
