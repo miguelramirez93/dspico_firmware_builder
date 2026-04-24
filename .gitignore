@@ -1,0 +1,9 @@
+# macOS system files
+.DS_Store
+
+# Binary files
+*.nds
+*.uf2
+
+# Build artifacts
+# Add any specific build directories or files here if needed
